@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JASD//WEB - Home</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            background: #faf9f6;
+        }
+        
+        .font-roboto { font-family: 'Roboto', sans-serif; }
+        .font-be { font-family: 'Be Vietnam Pro', sans-serif; }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid #d4a373;
+            position: sticky;
+            top: 0;
+            background: #faf9f6;
+            z-index: 100;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #2b2d42;
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #4a4e69;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .nav-links a:hover {
+            color: #d4a373;
+        }
+        
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+            padding: 60px 0 40px;
+        }
+        
+        .hero-content h4 {
+            font-size: 16px;
+            font-weight: 500;
+            color: #d4a373;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .hero-content h1 {
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            color: #2b2d42;
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+        
+        .hero-tags {
+            display: flex;
+            gap: 12px;
+            margin: 24px 0;
+        }
+        
+        .hero-tags span {
+            background: #e9ecef;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 18px;
+            font-weight: 500;
+            color: #2b2d42;
+            border-left: 4px solid #d4a373;
+        }
+        
+        .hero-description {
+            font-size: 18px;
+            color: #4a4e69;
+            margin: 24px 0;
+            max-width: 500px;
+        }
+        
+        .see-work {
+            display: inline-block;
+            font-size: 18px;
+            font-weight: 500;
+            color: #2b2d42;
+            text-decoration: none;
+            border-bottom: 2px solid #d4a373;
+            padding-bottom: 4px;
+            margin-top: 16px;
+            transition: color 0.2s;
+        }
+        
+        .see-work:hover {
+            color: #d4a373;
+        }
+        
+        .profile-image {
+            width: 100%;
+            aspect-ratio: 1/1;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #d4a373;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.2);
+        }
+        
+        /* Featured Projects */
+        .featured {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 32px;
+            border-bottom: 3px solid #d4a373;
+            padding-bottom: 12px;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            color: #2b2d42;
+        }
+        
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .project-card {
+            border: 1px solid #e9ecef;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            background: white;
+            box-shadow: 0 4px 6px -2px rgba(0,0,0,0.05);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(212, 163, 115, 0.1);
+        }
+        
+        .project-image {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            border-bottom: 3px solid #d4a373;
+        }
+        
+        .project-content {
+            padding: 20px;
+        }
+        
+        .project-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2b2d42;
+        }
+        
+        .project-desc {
+            color: #4a4e69;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+        
+        .project-links {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .project-links a {
+            color: #2b2d42;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            border-bottom: 1px solid #d4a373;
+            padding-bottom: 2px;
+        }
+        
+        .project-links a:hover {
+            color: #d4a373;
+        }
+        
+        /* Footer */
+        footer {
+            border-top: 2px solid #d4a373;
+            padding: 40px 0;
+            margin-top: 40px;
+            background: #e9ecef;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #4a4e69;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 20px;
+            font-size: 20px;
+        }
+        
+        .social-links a {
+            color: #4a4e69;
+            transition: color 0.2s;
+        }
+        
+        .social-links a:hover {
+            color: #d4a373;
+        }
+        
+        .university {
+            font-weight: 500;
+            color: #2b2d42;
+        }
+        
+        .tagline {
+            font-style: italic;
+            color: #d4a373;
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="logo-container">
+                <img src="images/logoadev.png" alt="Logo" class="logo-img">
+                <span class="logo-text">JASD//WEB</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">home</a>
+                <a href="about.html">about</a>
+                <a href="projects.html">projects</a>
+                <a href="contact.html">contact</a>
+                <a href="resume.html">resume</a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h4>Hi there! I am</h4>
+                <h1>Andrew Dizon</h1>
+                <div class="hero-tags">
+                    <span>Web Developer</span>
+                    <span>UI/UX designer</span>
+                </div>
+                <p class="hero-description">
+                    Front-End Developer with 3 years of experience in hands-on Web Development and UI/UX. I focus on clean, user-friendly design and continuous improvement.
+                </p>
+                <a href="projects.html" class="see-work">See my work →</a>
+            </div>
+            <img src="images/dizonandrew.png" alt="Andrew Dizon" class="profile-image">
+        </section>
+
+        <!-- Featured Projects Section -->
+        <section class="featured">
+            <h2 class="section-title">featured projects</h2>
+            <div class="project-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <img src="https://via.placeholder.com/400x225/e9ecef/2b2d42?text=Figma+Mockup" alt="Website Design Mockup" class="project-image">
+                    <div class="project-content">
+                        <h3 class="project-title">Website Design Mockup</h3>
+                        <p class="project-desc">A comprehensive Figma design showcasing modern web layout principles and UI/UX best practices.</p>
+                        <div class="project-links">
+                            <a href="https://www.figma.com/proto/SpONdlpfQNULPgchUmgFDk/figma-mockup-wdfol?node-id=0-1&t=p2xnOi7KbUem1uXS-1" target="_blank">🔗 Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <img src="https://via.placeholder.com/400x225/e9ecef/2b2d42?text=Business+Mockup" alt="Business Website Mockup" class="project-image">
+                    <div class="project-content">
+                        <h3 class="project-title">Business Website Mockup</h3>
+                        <p class="project-desc">Major pages designed for a proposed company website with focus on conversion and user experience.</p>
+                        <div class="project-links">
+                            <a href="https://www.figma.com/proto/dBMxwVN2TJq3xXLhSMesYb/Major-Pages-for-the-Proposed-Company-or-Business?node-id=0-1&t=R0qdm4ttoeGYXPS5-1" target="_blank">🔗 Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <img src="https://via.placeholder.com/400x225/e9ecef/2b2d42?text=Zencor+Agriculture" alt="Zencor Agricultural Website" class="project-image">
+                    <div class="project-content">
+                        <h3 class="project-title">Zencor Agriculture</h3>
+                        <p class="project-desc">A professional agricultural website deployed on a custom domain with modern design and comprehensive information.</p>
+                        <div class="project-links">
+                            <a href="https://zencoragri.com/" target="_blank">🔗 Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="university">HOLY ANGEL UNIVERSITY</div>
+                <div class="tagline">design, for the love of expression.</div>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/js-andrew-dizonn6/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/bigwaivers991" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://www.instagram.com/sanpedroandru/" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 24px; color: #4a4e69; font-size: 14px;">
+                copyright © 2026 all rights reserved.
+            </div>
+        </footer>
+    </div>
+
+    <!-- EmailJS Library -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <!-- Main JavaScript -->
+    <script src="js/all-in-one.js"></script>
+</body>
+</html>

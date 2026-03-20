@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JASD//WEB - About</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            background: #faf9f6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid #d4a373;
+            position: sticky;
+            top: 0;
+            background: #faf9f6;
+            z-index: 100;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #2b2d42;
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #4a4e69;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .nav-links a:hover {
+            color: #d4a373;
+        }
+        
+        .page-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin: 48px 0 32px;
+            border-bottom: 3px solid #d4a373;
+            padding-bottom: 16px;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            color: #2b2d42;
+        }
+        
+        /* About Grid */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 60px;
+        }
+        
+        .bio-section p {
+            margin-bottom: 20px;
+            color: #4a4e69;
+            font-size: 18px;
+        }
+        
+        .bio-section .highlight {
+            font-weight: 600;
+            color: #d4a373;
+        }
+        
+        .quote {
+            font-style: italic;
+            font-size: 20px;
+            color: #2b2d42;
+            border-left: 4px solid #d4a373;
+            padding-left: 24px;
+            margin: 32px 0;
+        }
+        
+        /* Skills Section */
+        .skills-wrapper {
+            background: white;
+            padding: 32px;
+            border-radius: 24px;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 4px 6px -2px rgba(0,0,0,0.05);
+        }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 24px 0 32px;
+        }
+        
+        .skill-tag {
+            background: #faf9f6;
+            border: 1px solid #d4a373;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #2b2d42;
+        }
+        
+        .progress-section h3 {
+            margin: 24px 0 16px;
+            color: #2b2d42;
+        }
+        
+        .progress-item {
+            margin-bottom: 20px;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #4a4e69;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #d4a373;
+            border-radius: 999px;
+            width: 0%;
+        }
+        
+        /* Certifications */
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .cert-card {
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            background: white;
+            border-left: 4px solid #d4a373;
+        }
+        
+        .cert-info h4 {
+            font-size: 16px;
+            margin-bottom: 4px;
+            color: #2b2d42;
+        }
+        
+        .cert-info p {
+            font-size: 14px;
+            color: #4a4e69;
+        }
+        
+        /* Footer */
+        footer {
+            border-top: 2px solid #d4a373;
+            padding: 40px 0;
+            margin-top: 60px;
+            background: #e9ecef;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #4a4e69;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 20px;
+            font-size: 20px;
+        }
+        
+        .social-links a {
+            color: #4a4e69;
+            transition: color 0.2s;
+        }
+        
+        .social-links a:hover {
+            color: #d4a373;
+        }
+        
+        .university {
+            font-weight: 500;
+            color: #2b2d42;
+        }
+        
+        .tagline {
+            font-style: italic;
+            color: #d4a373;
+        }
+        
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="logo-container">
+                <img src="images/logoadev.png" alt="Logo" class="logo-img">
+                <span class="logo-text">JASD//WEB</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">home</a>
+                <a href="about.html">about</a>
+                <a href="projects.html">projects</a>
+                <a href="contact.html">contact</a>
+                <a href="resume.html">resume</a>
+            </div>
+        </nav>
+
+        <h1 class="page-title">about me</h1>
+
+        <!-- About Grid -->
+        <div class="about-grid">
+            <!-- Bio Section -->
+            <div class="bio-section">
+                <p><span class="highlight">John Andrew S. Dizon</span> — an amateur junior developer with three years of academic web development experience. I have worked on building responsive websites, interactive interfaces, and basic web applications through hands-on projects.</p>
+                
+                <p>I am currently pursuing a <span class="highlight">Bachelor of Science in Information Technology</span> with specialization in Web Development at Holy Angel University (2023–2027). I serve as the Head of Production and Editing at The Access Point, the School of Computing student publication, where I manage video production and photojournalism.</p>
+                
+                <p>Beyond coding, I have experience in video editing, sound production, and graphic design. I believe in clean, user-friendly design and continuously improving my skills as I prepare for real-world development.</p>
+                
+                <div class="quote">
+                    "design, for the love of expression."
+                </div>
+                
+                <p><span class="highlight">Location:</span> San Fernando, Pampanga<br>
+                <span class="highlight">Email:</span> andrewjsdizon@gmail.com<br>
+                <span class="highlight">Phone:</span> +63 945 821 3419</p>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="skills-wrapper">
+                <h2 style="font-size: 24px; margin-bottom: 16px; color: #2b2d42;">technical skills</h2>
+                
+                <div class="skill-tags">
+                    <span class="skill-tag">HTML</span>
+                    <span class="skill-tag">CSS</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">UI/UX</span>
+                    <span class="skill-tag">Figma</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">Flutter</span>
+                    <span class="skill-tag">Git</span>
+                    <span class="skill-tag">WordPress</span>
+                    <span class="skill-tag">Video Editing</span>
+                    <span class="skill-tag">Sound Production</span>
+                </div>
+
+                <div class="progress-section">
+                    <h3>proficiency</h3>
+                    
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>HTML/CSS</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>JavaScript</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>UI/UX Design</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Node.js</span>
+                            <span>70%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 70%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Certifications Section -->
+        <h2 style="font-size: 32px; margin: 48px 0 24px; font-family: 'Be Vietnam Pro', sans-serif; color: #2b2d42;">certifications</h2>
+        
+        <div class="certs-grid">
+            <div class="cert-card">
+                <div class="cert-info">
+                    <h4>Back End Development and APIs</h4>
+                    <p>freeCodeCamp · October 2023</p>
+                </div>
+            </div>
+            
+            <div class="cert-card">
+                <div class="cert-info">
+                    <h4>Legacy JavaScript Algorithms</h4>
+                    <p>freeCodeCamp · October 2025</p>
+                </div>
+            </div>
+            
+            <div class="cert-card">
+                <div class="cert-info">
+                    <h4>Content Marketing</h4>
+                    <p>HubSpot Academy · Aug 2025</p>
+                </div>
+            </div>
+            
+            <div class="cert-card">
+                <div class="cert-info">
+                    <h4>Digital Marketing</h4>
+                    <p>HubSpot Academy · Aug 2025</p>
+                </div>
+            </div>
+            
+            <div class="cert-card">
+                <div class="cert-info">
+                    <h4>Design Thinking</h4>
+                    <p>SkillUp · August 2025</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="university">HOLY ANGEL UNIVERSITY</div>
+                <div class="tagline">design, for the love of expression.</div>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/js-andrew-dizonn6/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/bigwaivers991" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://www.instagram.com/sanpedroandru/" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 24px; color: #4a4e69; font-size: 14px;">
+                copyright © 2026 all rights reserved.
+            </div>
+        </footer>
+    </div>
+
+    <!-- EmailJS Library -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <!-- Main JavaScript -->
+    <script src="js/all-in-one.js"></script>
+</body>
+</html>

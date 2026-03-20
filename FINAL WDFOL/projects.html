@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JASD//WEB - Projects</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            background: #faf9f6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid #d4a373;
+            position: sticky;
+            top: 0;
+            background: #faf9f6;
+            z-index: 100;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #2b2d42;
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #4a4e69;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .nav-links a:hover {
+            color: #d4a373;
+        }
+        
+        .page-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin: 48px 0 16px;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            color: #2b2d42;
+            border-bottom: 3px solid #d4a373;
+            padding-bottom: 16px;
+        }
+        
+        .page-subtitle {
+            color: #4a4e69;
+            font-size: 18px;
+            margin-bottom: 48px;
+        }
+        
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin: 40px 0 60px;
+        }
+        
+        .project-card {
+            border: 1px solid #e9ecef;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            background: white;
+            box-shadow: 0 4px 6px -2px rgba(0,0,0,0.05);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(212, 163, 115, 0.1);
+        }
+        
+        .project-image {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            border-bottom: 3px solid #d4a373;
+        }
+        
+        .project-content {
+            padding: 24px;
+        }
+        
+        .project-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #2b2d42;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0;
+        }
+        
+        .tech-tag {
+            background: #faf9f6;
+            border: 1px solid #d4a373;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #2b2d42;
+        }
+        
+        .project-description {
+            color: #4a4e69;
+            margin: 16px 0;
+            font-size: 15px;
+        }
+        
+        .project-links {
+            display: flex;
+            gap: 24px;
+            margin-top: 20px;
+        }
+        
+        .project-links a {
+            color: #2b2d42;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            border-bottom: 1px solid #d4a373;
+            padding-bottom: 2px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .project-links a:hover {
+            color: #d4a373;
+        }
+        
+        /* Featured Badge for Zencor */
+        .featured-badge {
+            display: inline-block;
+            background: #d4a373;
+            color: #2b2d42;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 40px;
+            margin-left: 12px;
+            vertical-align: middle;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Footer */
+        footer {
+            border-top: 2px solid #d4a373;
+            padding: 40px 0;
+            margin-top: 40px;
+            background: #e9ecef;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #4a4e69;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 20px;
+            font-size: 20px;
+        }
+        
+        .social-links a {
+            color: #4a4e69;
+            transition: color 0.2s;
+        }
+        
+        .social-links a:hover {
+            color: #d4a373;
+        }
+        
+        .university {
+            font-weight: 500;
+            color: #2b2d42;
+        }
+        
+        .tagline {
+            font-style: italic;
+            color: #d4a373;
+        }
+        
+        @media (max-width: 768px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="logo-container">
+                <img src="images/logoadev.png" alt="Logo" class="logo-img">
+                <span class="logo-text">JASD//WEB</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">home</a>
+                <a href="about.html">about</a>
+                <a href="projects.html">projects</a>
+                <a href="contact.html">contact</a>
+                <a href="resume.html">resume</a>
+            </div>
+        </nav>
+
+        <h1 class="page-title">projects i've made</h1>
+        <p class="page-subtitle">Here are some projects I've worked on. Click the links to see live demos.</p>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid">
+            <!-- Project 1: The Ultra-Wide -->
+            <div class="project-card">
+                <img src="https://via.placeholder.com/600x338/e9ecef/2b2d42?text=The+Ultra-Wide" alt="The Ultra-Wide WordPress Website" class="project-image">
+                <div class="project-content">
+                    <h3 class="project-title">The Ultra-Wide</h3>
+                    <div class="project-tech">
+                        <span class="tech-tag">WordPress</span>
+                        <span class="tech-tag">Custom Theme</span>
+                        <span class="tech-tag">Responsive Design</span>
+                    </div>
+                    <p class="project-description">
+                        A fully customized WordPress website featuring responsive design, custom post types, and optimized user experience for a wide-format printing business.
+                    </p>
+                    <div class="project-links">
+                        <a href="https://theultrawidee.wordpress.com/" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: Zencor Agricultural Website -->
+            <div class="project-card">
+                <img src="https://via.placeholder.com/600x338/e9ecef/2b2d42?text=Zencor+Agriculture" alt="Zencor Agricultural Website" class="project-image">
+                <div class="project-content">
+                    <h3 class="project-title">
+                        Zencor Agriculture
+                        <span class="featured-badge">Live Domain</span>
+                    </h3>
+                    <div class="project-tech">
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Responsive</span>
+                        <span class="tech-tag">Custom Domain</span>
+                    </div>
+                    <p class="project-description">
+                        A professional agricultural website deployed on a custom domain. Features modern design, comprehensive information about agricultural products and services, and a user-friendly interface for farmers and agricultural businesses.
+                    </p>
+                    <div class="project-links">
+                        <a href="https://zencoragri.com/" target="_blank"><i class="fas fa-globe"></i> Visit Website</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Optional: Add a note about the projects -->
+        <div style="text-align: center; margin: 20px 0 40px; padding: 20px; background: #e9ecef; border-radius: 12px; color: #2b2d42;">
+            <p><i class="fas fa-info-circle" style="color: #d4a373; margin-right: 8px;"></i> Both projects are live and fully functional. Click the links to explore!</p>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="university">HOLY ANGEL UNIVERSITY</div>
+                <div class="tagline">design, for the love of expression.</div>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/js-andrew-dizonn6/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/bigwaivers991" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://www.instagram.com/sanpedroandru/" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 24px; color: #4a4e69; font-size: 14px;">
+                copyright © 2026 all rights reserved.
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

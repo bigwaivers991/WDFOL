@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JASD//WEB - Contact</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            background: #faf9f6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid #d4a373;
+            position: sticky;
+            top: 0;
+            background: #faf9f6;
+            z-index: 100;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #2b2d42;
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #4a4e69;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .nav-links a:hover {
+            color: #d4a373;
+        }
+        
+        .page-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin: 48px 0 32px;
+            border-bottom: 3px solid #d4a373;
+            padding-bottom: 16px;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            color: #2b2d42;
+        }
+        
+        /* Contact Grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 48px;
+            margin-bottom: 60px;
+        }
+        
+        /* Form */
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 4px 6px -2px rgba(0,0,0,0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            color: #2b2d42;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 16px;
+            transition: all 0.2s;
+            background: #faf9f6;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #d4a373;
+            background: white;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .submit-btn {
+            background: #d4a373;
+            color: #2b2d42;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background: #c38e5f;
+        }
+        
+        .submit-btn:disabled {
+            background: #e9ecef;
+            cursor: not-allowed;
+        }
+        
+        .form-message {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+        
+        .form-message.success {
+            display: block;
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .form-message.error {
+            display: block;
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        /* Contact Info */
+        .contact-info {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 4px 6px -2px rgba(0,0,0,0.05);
+        }
+        
+        .info-item {
+            margin-bottom: 32px;
+        }
+        
+        .info-item h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #2b2d42;
+        }
+        
+        .info-item h3 i {
+            color: #d4a373;
+        }
+        
+        .info-item p, .info-item a {
+            color: #4a4e69;
+            text-decoration: none;
+            font-size: 16px;
+            margin-left: 28px;
+        }
+        
+        .info-item a:hover {
+            color: #d4a373;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 24px;
+            margin-top: 24px;
+            font-size: 28px;
+            justify-content: center;
+        }
+        
+        .social-icons a {
+            color: #4a4e69;
+            transition: color 0.2s;
+        }
+        
+        .social-icons a:hover {
+            color: #d4a373;
+        }
+        
+        .email-link {
+            font-size: 18px;
+            font-weight: 500;
+            word-break: break-all;
+        }
+        
+        /* Footer */
+        footer {
+            border-top: 2px solid #d4a373;
+            padding: 40px 0;
+            margin-top: 40px;
+            background: #e9ecef;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #4a4e69;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 20px;
+            font-size: 20px;
+        }
+        
+        .social-links a {
+            color: #4a4e69;
+            transition: color 0.2s;
+        }
+        
+        .social-links a:hover {
+            color: #d4a373;
+        }
+        
+        .university {
+            font-weight: 500;
+            color: #2b2d42;
+        }
+        
+        .tagline {
+            font-style: italic;
+            color: #d4a373;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="logo-container">
+                <img src="images/logoadev.png" alt="Logo" class="logo-img">
+                <span class="logo-text">JASD//WEB</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">home</a>
+                <a href="about.html">about</a>
+                <a href="projects.html">projects</a>
+                <a href="contact.html">contact</a>
+                <a href="resume.html">resume</a>
+            </div>
+        </nav>
+
+        <h1 class="page-title">get in touch</h1>
+
+        <!-- Contact Grid -->
+        <div class="contact-grid">
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="What would you like to say?" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="submit-btn">Send Message</button>
+                    <div id="form-message" class="form-message"></div>
+                </form>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <div class="info-item">
+                    <h3><i class="fas fa-envelope"></i> Email</h3>
+                    <p><a href="mailto:andrewjsdizon@gmail.com" class="email-link">andrewjsdizon@gmail.com</a></p>
+                </div>
+                
+                <div class="info-item">
+                    <h3><i class="fas fa-phone"></i> Phone</h3>
+                    <p>+63 945 821 3419</p>
+                </div>
+                
+                <div class="info-item">
+                    <h3><i class="fas fa-location-dot"></i> Location</h3>
+                    <p>San Fernando, Pampanga, Philippines</p>
+                </div>
+                
+                <div class="info-item">
+                    <h3><i class="fas fa-globe"></i> Social Media</h3>
+                    <div class="social-icons">
+                        <a href="https://www.linkedin.com/in/js-andrew-dizonn6/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com/bigwaivers991" target="_blank"><i class="fab fa-github"></i></a>
+                        <a href="https://www.instagram.com/sanpedroandru/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="university">HOLY ANGEL UNIVERSITY</div>
+                <div class="tagline">design, for the love of expression.</div>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/js-andrew-dizonn6/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/bigwaivers991" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://www.instagram.com/sanpedroandru/" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 24px; color: #4a4e69; font-size: 14px;">
+                copyright © 2026 all rights reserved.
+            </div>
+        </footer>
+    </div>
+
+    <!-- EmailJS Library -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <!-- Main JavaScript -->
+    <script src="js/all-in-one.js"></script>
+</body>
+</html>
